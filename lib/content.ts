@@ -61,7 +61,12 @@ export type Faq = { q: string; a: string };
 export const site = {
   name: "Guirro Informática",
   // Defina NEXT_PUBLIC_SITE_URL com o domínio final antes de publicar.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Domínio final em NEXT_PUBLIC_SITE_URL. Sem ele, usa o endereço da Vercel (versão de revisão).
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  /** Só libera o Google depois que o domínio final for definido. */
+  indexable: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
   instagram: "https://www.instagram.com/guirroinformatica/",
   instagramHandle: "@guirroinformatica",
   region: "Grande São Paulo",

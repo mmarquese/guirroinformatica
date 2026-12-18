@@ -18,6 +18,8 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  // Versão de revisão do cliente: fora do Google até o domínio final.
+  robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
   title,
   description,
   keywords: [
