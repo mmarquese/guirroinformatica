@@ -69,6 +69,7 @@ export const site = {
 
 export const media = {
   hero: "/media/hero-pc.webp",
+  heroCutout: "/media/hero-pc-cutout.webp",
   delivery: "/media/entrega-mesmo-dia.webp",
   feature: "/media/destaque.mp4",
   featurePoster: "/media/destaque-poster.webp",
@@ -83,8 +84,11 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Venda · Manutenção · Upgrades",
-  titleTop: "Computadores prontos para usar.",
-  titleBottom: "Entregues hoje.",
+  titlePrefix: "Seu",
+  titleWords: ["PC Gamer", "PC completo", "notebook"],
+  titleMiddle: "pronto para usar,",
+  titleEnd: "entregue",
+  titleHighlight: "hoje.",
   description:
     "PCs completos, PCs gamer e notebooks com Windows 11, Office e seus jogos favoritos já instalados. É ligar e começar a usar.",
   badges: ["Garantia de 1 ano", "Até 10x sem juros", "Entrega no mesmo dia na Grande SP"],

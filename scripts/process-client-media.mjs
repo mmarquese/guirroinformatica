@@ -94,6 +94,20 @@ async function main() {
   await save(buf["hp-a8-windows"], { left: 0, top: 594, width: 1125, height: 1406 }, join(FOTOS, "hp-a8-windows-800.webp"), 800);
   await save(buf["gamer-fortnite"], { left: 1268, top: 0, width: 730, height: 992 }, join(OUT, "hero-pc.webp"), 900);
 
+  console.log("Gabinete recortado, fundo transparente (hero)");
+  // Contorno do gabinete medido na foto original, já no sistema do recorte abaixo.
+  const heroCrop = { left: 1268, top: 0, width: 730, height: 970 };
+  const outline = [
+    [32, 74], [722, 14], [722, 60], [704, 300], [692, 700], [676, 760], [672, 945], [627, 957],
+    [492, 930], [300, 866], [135, 844], [40, 840], [16, 832], [18, 600], [24, 300],
+  ];
+  const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${heroCrop.width}" height="${heroCrop.height}"><polygon points="${outline.map((p) => p.join(",")).join(" ")}" fill="#fff"/></svg>`;
+  const mask = await sharp(Buffer.from(maskSvg)).blur(1.2).extractChannel(0).toBuffer();
+  const caseRgb = await sharp(buf["gamer-fortnite"]).extract(heroCrop).removeAlpha().sharpen({ sigma: 0.8 }).toBuffer();
+  const cutout = join(OUT, "hero-pc-cutout.webp");
+  await sharp(caseRgb).joinChannel(mask).webp({ quality: 84, alphaQuality: 90 }).toFile(cutout);
+  log(cutout);
+
   console.log("Galeria 9:16");
   const crops916 = {
     "gamer-fortnite": { left: 1300, top: 0, width: 633, height: 1125 },
