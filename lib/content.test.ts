@@ -34,7 +34,7 @@ describe("conteúdo do site", () => {
   });
 
   it("ids são únicos em cada lista", () => {
-    for (const list of [content.products, content.offers, content.gallery, content.steps, content.stats]) {
+    for (const list of [content.products, content.offers, content.gallery, content.steps, content.stats, content.segments.items]) {
       const ids = list.map((i) => i.id);
       expect(new Set(ids).size).toBe(ids.length);
     }

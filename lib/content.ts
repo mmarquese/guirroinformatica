@@ -95,13 +95,64 @@ export const hero = {
   titleEnd: "entregue",
   titleHighlight: "hoje.",
   description:
-    "PCs completos, PCs gamer e notebooks com Windows 11, Office e seus jogos favoritos já instalados. É ligar e começar a usar.",
+    "PCs completos, PCs gamer e notebooks HP, Dell e Lenovo, com Windows 11, Office e seus programas já instalados. É ligar e começar a usar.",
   badges: ["Garantia de 1 ano", "Até 10x sem juros", "Entrega no mesmo dia na Grande SP"],
   message: "Olá! Vim pelo site e quero escolher um computador.",
 };
 
-export const brands = ["Intel", "AMD", "NVIDIA GeForce", "Radeon", "Windows 11", "Office", "CorelDRAW", "Photoshop", "Dell", "HP"];
+export const brands = ["Intel", "AMD", "NVIDIA GeForce", "Radeon", "Windows 11", "Office", "CorelDRAW", "Photoshop", "HP", "Dell", "Lenovo"];
 export const games = ["Fortnite", "GTA V", "Roblox", "Minecraft", "CrossFire", "Emuladores"];
+
+// Fonte: perfil comercial da Guirro no WhatsApp (18/12/2026).
+export type Segment = {
+  id: string;
+  icon: "building" | "home" | "gamepad" | "palette";
+  title: string;
+  description: string;
+  tags: string[];
+  message: string;
+};
+
+export const segments = {
+  eyebrow: "Empresa de TI especializada",
+  title: "A máquina certa para cada uso.",
+  description: "Montamos a máquina conforme o seu uso, em casa, no escritório ou na produção.",
+  topBrands: ["HP", "Dell", "Lenovo"],
+  items: [
+    {
+      id: "empresas",
+      icon: "building",
+      title: "Empresas e call center",
+      description: "Máquinas corporativas padronizadas para escritórios, equipes e operações de call center.",
+      tags: ["Corporativo", "Várias unidades", "Office"],
+      message: "Olá! Vim pelo site e quero um orçamento de máquinas para a minha empresa.",
+    },
+    {
+      id: "home-office",
+      icon: "home",
+      title: "Home office",
+      description: "Computador ou notebook pronto para trabalhar de casa, com Windows 11 e Office instalados.",
+      tags: ["Windows 11", "Office", "Notebook ou PC"],
+      message: "Olá! Vim pelo site e quero uma máquina para home office.",
+    },
+    {
+      id: "gamer",
+      icon: "gamepad",
+      title: "Gamer",
+      description: "PCs com placa de vídeo dedicada e RGB, prontos para rodar seus jogos favoritos.",
+      tags: ["GeForce GTX", "SSD", "RGB"],
+      message: "Olá! Vim pelo site e quero um PC Gamer.",
+    },
+    {
+      id: "sublimacao",
+      icon: "palette",
+      title: "Sublimação e design",
+      description: "Máquinas para quem trabalha com sublimação e criação, com CorelDRAW e Photoshop já instalados.",
+      tags: ["CorelDRAW", "Photoshop", "Pronta para produzir"],
+      message: "Olá! Vim pelo site e quero uma máquina para sublimação.",
+    },
+  ] satisfies Segment[],
+};
 
 export const products: Product[] = [
   {
@@ -331,6 +382,10 @@ export const faqs: Faq[] = [
   {
     q: "O PC Gamer roda Fortnite e GTA V?",
     a: "Sim. O PC Gamer com Intel Core i5, 16 GB de RAM, SSD de 1 TB e placa NVIDIA GeForce GTX já vem com Fortnite, GTA V, Roblox, Minecraft e CrossFire.",
+  },
+  {
+    q: "Vocês atendem empresas?",
+    a: "Sim. Somos uma empresa de TI especializada e montamos máquinas corporativas para escritórios, home office e call center, só com marcas de primeira linha como HP, Dell e Lenovo. Chame no WhatsApp para um orçamento.",
   },
   {
     q: "Vocês fazem manutenção e upgrade no meu computador?",

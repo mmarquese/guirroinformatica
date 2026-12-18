@@ -7,9 +7,11 @@ import { cn } from "@/lib/utils";
 type SpotlightCardProps = {
   children: ReactNode;
   className?: string;
+  /** Classes do conteúdo interno (ex.: flex para alinhar o rodapé do card). */
+  contentClassName?: string;
 };
 
-export function SpotlightCard({ children, className }: SpotlightCardProps) {
+export function SpotlightCard({ children, className, contentClassName }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -38,7 +40,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
             "radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(34 211 238 / 0.14), transparent 45%)",
         }}
       />
-      <div className="relative">{children}</div>
+      <div className={cn("relative", contentClassName)}>{children}</div>
     </div>
   );
 }

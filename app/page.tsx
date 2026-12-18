@@ -10,6 +10,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Maintenance } from "@/components/sections/Maintenance";
 import { Offers } from "@/components/sections/Offers";
 import { Products } from "@/components/sections/Products";
+import { Segments } from "@/components/sections/Segments";
 import { SameDayDelivery } from "@/components/sections/SameDayDelivery";
 import { Stats } from "@/components/sections/Stats";
 
@@ -27,6 +28,7 @@ export default function Home() {
         <Hero />
         <BrandMarquee />
         <Products />
+        <Segments />
         <Offers />
         <Gallery />
         <FeatureVideo />
