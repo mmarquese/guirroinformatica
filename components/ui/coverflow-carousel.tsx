@@ -5,22 +5,23 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import type { Offer } from "@/lib/content";
+import type { GalleryItem } from "@/lib/content";
 
 type CoverflowCarouselProps = {
-  offers: Offer[];
-  onSelect: (offer: Offer) => void;
+  items: GalleryItem[];
+  onSelect: (item: GalleryItem) => void;
 };
 
 const CARD_W = 220;
 
-export function CoverflowCarousel({ offers, onSelect }: CoverflowCarouselProps) {
+export function CoverflowCarousel({
+  items: offers, onSelect }: CoverflowCarouselProps) {
   const [index, setIndex] = useState(0);
   const reduce = useReducedMotion();
   const go = (i: number) => setIndex(Math.max(0, Math.min(offers.length - 1, i)));
 
   return (
-    <div className="relative" role="region" aria-roledescription="carrossel" aria-label="Ofertas">
+    <div className="relative" role="region" aria-roledescription="carrossel" aria-label="Fotos da loja">
       <motion.div
         className="relative mx-auto flex h-[430px] touch-pan-y items-center justify-center"
         style={{ perspective: 900 }}
@@ -41,7 +42,7 @@ export function CoverflowCarousel({ offers, onSelect }: CoverflowCarouselProps) 
             <motion.button
               key={offer.id}
               type="button"
-              aria-label={active ? `Ver oferta: ${offer.title}` : `Ir para a oferta: ${offer.title}`}
+              aria-label={active ? `Ver de perto: ${offer.title}` : `Ir para: ${offer.title}`}
               aria-current={active || undefined}
               tabIndex={abs > 1 ? -1 : 0}
               onClick={() => (active ? onSelect(offer) : go(i))}
@@ -80,7 +81,7 @@ export function CoverflowCarousel({ offers, onSelect }: CoverflowCarouselProps) 
           type="button"
           onClick={() => go(index - 1)}
           disabled={index === 0}
-          aria-label="Oferta anterior"
+          aria-label="Foto anterior"
           className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-text transition-colors hover:border-accent/60 disabled:opacity-30"
         >
           <ChevronLeft className="size-5" aria-hidden="true" />
@@ -92,7 +93,7 @@ export function CoverflowCarousel({ offers, onSelect }: CoverflowCarouselProps) 
           type="button"
           onClick={() => go(index + 1)}
           disabled={index === offers.length - 1}
-          aria-label="Próxima oferta"
+          aria-label="Próxima foto"
           className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-text transition-colors hover:border-accent/60 disabled:opacity-30"
         >
           <ChevronRight className="size-5" aria-hidden="true" />

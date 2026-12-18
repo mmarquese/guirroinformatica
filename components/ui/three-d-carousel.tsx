@@ -5,11 +5,11 @@ import { memo, useEffect, useRef } from "react";
 import Image from "next/image";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { Play } from "lucide-react";
-import type { Offer } from "@/lib/content";
+import type { GalleryItem } from "@/lib/content";
 
 type ThreeDCarouselProps = {
-  offers: Offer[];
-  onSelect: (offer: Offer) => void;
+  items: GalleryItem[];
+  onSelect: (item: GalleryItem) => void;
   /** Largura de cada face, em px. */
   faceWidth?: number;
   /** Mínimo de faces no cilindro; as ofertas se repetem até completar. */
@@ -17,7 +17,7 @@ type ThreeDCarouselProps = {
 };
 
 export const ThreeDCarousel = memo(function ThreeDCarousel({
-  offers,
+  items: offers,
   onSelect,
   faceWidth = 250,
   minFaces = 14,
@@ -110,7 +110,7 @@ export const ThreeDCarousel = memo(function ThreeDCarousel({
               onClick={() => {
                 if (moved.current < 6) onSelect(offer);
               }}
-              aria-label={`Ver oferta: ${offer.title}`}
+              aria-label={`Ver de perto: ${offer.title}`}
               className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-[0_30px_60px_-30px_rgb(30_123_255/0.6)] transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/60"
             >
               <Image

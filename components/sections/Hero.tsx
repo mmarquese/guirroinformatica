@@ -157,7 +157,7 @@ export function Hero() {
               <div className="relative aspect-[780/1060] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_120px_-30px_rgb(30_123_255/0.7)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]">
                 <Image
                   src={media.hero}
-                  alt="PC gamer branco com vidro lateral, coolers com LED RGB e kit de teclado e mouse gamer"
+                  alt="Gabinete gamer branco com vidro lateral, cooler e ventoinhas com LED RGB, na bancada da loja"
                   fill
                   priority
                   sizes="(min-width: 1024px) 460px, (min-width: 640px) 380px, 300px"

@@ -4,17 +4,31 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
-import type { Offer } from "@/lib/content";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { setScrollLocked } from "@/components/providers/SmoothScroll";
 
-type OfferViewerProps = {
-  offer: Offer | null;
+export type ViewerItem = {
+  id: string;
+  title: string;
+  caption: string;
+  note?: string;
+  image: string;
+  video?: string;
+  poster?: string;
+  alt: string;
+  message: string;
+};
+
+type MediaViewerProps = {
+  item: ViewerItem | null;
+  /** Rótulo acima do título. */
+  eyebrow?: string;
+  cta?: string;
   onClose: () => void;
 };
 
-/** Tela cheia com o vídeo (ou o flyer) da oferta e o botão para pedir no WhatsApp. */
-export function OfferViewer({ offer, onClose }: OfferViewerProps) {
+/** Tela cheia com o vídeo (ou a foto) e o botão para chamar no WhatsApp. */
+export function MediaViewer({ item: offer, eyebrow = "Oferta", cta = "Quero este", onClose }: MediaViewerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -72,12 +86,12 @@ export function OfferViewer({ offer, onClose }: OfferViewerProps) {
               )}
             </div>
             <div className="flex max-w-sm flex-col items-center text-center md:items-start md:text-left">
-              <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">Oferta</p>
+              <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">{eyebrow}</p>
               <h3 className="mt-2 font-display text-3xl font-bold text-balance text-white md:text-4xl">{offer.title}</h3>
-              <p className="mt-3 text-muted">{offer.subtitle}</p>
-              <p className="mt-1 text-sm text-muted">Garantia de 1 ano · até 10x sem juros</p>
+              <p className="mt-3 text-muted">{offer.caption}</p>
+              {offer.note && <p className="mt-1 text-sm text-muted">{offer.note}</p>}
               <WhatsAppButton message={offer.message} className="mt-6">
-                Quero esta oferta
+                {cta}
               </WhatsAppButton>
             </div>
           </motion.div>

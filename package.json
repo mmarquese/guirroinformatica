@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "media": "node scripts/optimize-media.mjs"
+    "media": "node scripts/optimize-media.mjs",
+    "media:cliente": "node scripts/process-client-media.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

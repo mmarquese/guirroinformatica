@@ -1,6 +1,6 @@
 // Todo o texto do site mora aqui. Para trocar uma oferta, um texto ou incluir
 // preços, edite este arquivo; os componentes só leem daqui.
-// Fonte: bio e legendas do Instagram @guirroinformatica (dez/2026).
+// Fontes: bio e legendas do Instagram @guirroinformatica e material enviado pela Guirro em 16/12/2026.
 
 export type Product = {
   id: string;
@@ -17,13 +17,30 @@ export type Product = {
 
 export type Offer = {
   id: string;
+  tag: string;
   title: string;
-  subtitle: string;
-  image: string;
-  imageSm: string;
+  photo: string;
+  photoSm: string;
+  alt: string;
+  specs: string[];
+  includes: string[];
+  software?: string[];
+  games: string[];
+  payment: string;
   video?: string;
   poster?: string;
+  message: string;
+};
+
+export type GalleryItem = {
+  id: string;
+  title: string;
+  caption: string;
+  image: string;
+  imageSm: string;
   alt: string;
+  video?: string;
+  poster?: string;
   message: string;
 };
 
@@ -74,7 +91,7 @@ export const hero = {
   message: "Olá! Vim pelo site e quero escolher um computador.",
 };
 
-export const brands = ["Intel", "AMD", "NVIDIA GeForce", "Windows 11", "Office", "CorelDRAW", "Dell", "HP"];
+export const brands = ["Intel", "AMD", "NVIDIA GeForce", "Radeon", "Windows 11", "Office", "CorelDRAW", "Photoshop", "Dell", "HP"];
 export const games = ["Fortnite", "GTA V", "Roblox", "Minecraft", "CrossFire", "Emuladores"];
 
 export const products: Product[] = [
@@ -83,9 +100,9 @@ export const products: Product[] = [
     kicker: "Para jogar sem limites",
     title: "PC Gamer",
     description: "Gabinete com vidro e LED RGB, novo e lacrado, com teclado e mouse gamer.",
-    bullets: ["Intel Core i5", "16 a 20 GB de RAM", "SSD de 1 TB", "Placa de vídeo NVIDIA"],
-    image: "/media/destaque-poster.webp",
-    alt: "PC gamer ligado rodando um jogo, com teclado gamer iluminado em RGB sobre a bancada da loja",
+    bullets: ["Intel Core i5", "16 GB de RAM", "SSD de 1 TB", "NVIDIA GeForce GTX"],
+    image: "/media/fotos/gamer-wide-1600.webp",
+    alt: "PC gamer branco com vidro e LED RGB ao lado de um monitor rodando Fortnite, com teclado e mouse gamer na bancada da loja",
     icon: "gamepad",
     message: "Olá! Vim pelo site e quero saber mais sobre o PC Gamer.",
     layout: "feature",
@@ -94,10 +111,10 @@ export const products: Product[] = [
     id: "pc-completo",
     kicker: "Estudo e trabalho",
     title: "PC Completo",
-    description: "Dell e HP com monitor, teclado e mouse. Pronto para usar no mesmo dia.",
-    bullets: ["Intel Core i5 ou AMD", "Windows 11 + Office", "Saída para 2 monitores", "Caixa de som embutida"],
-    image: "/media/ofertas/natal-completo-poster.webp",
-    alt: "Computador completo HP com monitor, teclado e mouse em funcionamento na bancada da loja",
+    description: "Dell e HP com monitor, teclado e mouse, Office e CorelDRAW instalados.",
+    bullets: ["Intel Core i5 ou AMD A8", "8 GB de RAM", "Windows 11", "Monitor incluso"],
+    image: "/media/fotos/hp-a8-windows-800.webp",
+    alt: "Computador completo HP com monitor mostrando o Windows 11, teclado e mouse na bancada da loja",
     icon: "monitor",
     message: "Olá! Vim pelo site e quero saber mais sobre o Computador Completo.",
     layout: "tall",
@@ -124,68 +141,105 @@ export const products: Product[] = [
   },
 ];
 
-const offer = (
-  id: string,
-  title: string,
-  subtitle: string,
-  alt: string,
-  opts: { video?: boolean } = { video: true },
-): Offer => ({
+const wa = (title: string) => `Olá! Vim pelo site e tenho interesse no ${title}.`;
+
+// Fonte: flyers e fotos enviados pela Guirro em 16/12/2026.
+export const offers: Offer[] = [
+  {
+    id: "gamer-i5",
+    tag: "PC Gamer",
+    title: "PC Gamer Core i5",
+    photo: "/media/fotos/gamer-fortnite-1080.webp",
+    photoSm: "/media/fotos/gamer-fortnite-640.webp",
+    alt: "PC gamer branco com vidro lateral e LED RGB ao lado de um monitor rodando Fortnite, com teclado e mouse gamer",
+    specs: ["Intel Core i5", "16 GB de RAM", "SSD de 1 TB", "NVIDIA GeForce GTX", "Windows 11"],
+    includes: ["Teclado e mouse gamer", "Gabinete personalizado com RGB"],
+    games: ["Fortnite", "GTA V", "Roblox", "Minecraft", "CrossFire"],
+    payment: "Até 10x sem juros",
+    video: "/media/destaque.mp4",
+    poster: "/media/destaque-poster.webp",
+    message: wa("PC Gamer Core i5"),
+  },
+  {
+    id: "hp-i5",
+    tag: "Computador completo",
+    title: "HP Core i5 Completo",
+    photo: "/media/fotos/hp-i5-roblox-1080.webp",
+    photoSm: "/media/fotos/hp-i5-roblox-640.webp",
+    alt: "Computador HP torre com monitor LG rodando Roblox, teclado e mouse sobre a bancada da loja",
+    specs: ["Intel Core i5", "8 GB de RAM", "Windows 11"],
+    includes: ["Monitor", "Teclado e mouse"],
+    software: ["Office", "CorelDRAW", "Photoshop"],
+    games: ["Roblox", "Minecraft"],
+    payment: "Parcelamos no cartão",
+    video: "/media/ofertas/natal-completo.mp4",
+    poster: "/media/ofertas/natal-completo-poster.webp",
+    message: wa("HP Core i5 Completo"),
+  },
+  {
+    id: "hp-a8",
+    tag: "Computador completo",
+    title: "HP A8 Pro Completo",
+    photo: "/media/fotos/hp-a8-roblox-1080.webp",
+    photoSm: "/media/fotos/hp-a8-roblox-640.webp",
+    alt: "Computador HP compacto com monitor LG rodando Roblox, teclado e mouse na bancada da loja",
+    specs: ["AMD A8 Pro", "8 GB de RAM", "Placa de vídeo Radeon R7", "Windows 11"],
+    includes: ["Monitor LED", "Teclado e mouse"],
+    software: ["Office", "CorelDRAW"],
+    games: ["Roblox", "Minecraft"],
+    payment: "Aceitamos Visa, Mastercard e Elo",
+    video: "/media/ofertas/hp-a10.mp4",
+    poster: "/media/ofertas/hp-a10-poster.webp",
+    message: wa("HP A8 Pro Completo"),
+  },
+  {
+    id: "dell-i5",
+    tag: "Computador completo",
+    title: "Dell Core i5 Completo",
+    photo: "/media/fotos/dell-i5-1080.webp",
+    photoSm: "/media/fotos/dell-i5-640.webp",
+    alt: "Computador Dell com monitor mostrando a área de trabalho do Windows 11, teclado e mouse na bancada da loja",
+    specs: ["Intel Core i5", "Windows 11 original", "Saída HDMI"],
+    includes: ['Monitor 19"', "Teclado e mouse", "Caixa de som embutida"],
+    software: ["Office", "CorelDRAW"],
+    games: ["Roblox", "Minecraft"],
+    payment: "Parcelamos no cartão",
+    video: "/media/videos/dell-i5.mp4",
+    poster: "/media/galeria/dell-i5-1080.webp",
+    message: wa("Dell Core i5 Completo"),
+  },
+];
+
+const shot = (id: string, title: string, caption: string, alt: string, extra: Partial<GalleryItem> = {}): GalleryItem => ({
   id,
   title,
-  subtitle,
-  image: `/media/ofertas/${id}-1080.webp`,
-  imageSm: `/media/ofertas/${id}-640.webp`,
-  ...(opts.video
-    ? { video: `/media/ofertas/${id}.mp4`, poster: `/media/ofertas/${id}-poster.webp` }
-    : {}),
+  caption,
+  image: `/media/galeria/${id}-1080.webp`,
+  imageSm: `/media/galeria/${id}-640.webp`,
   alt,
-  message: `Olá! Vim pelo site e tenho interesse na oferta: ${title}.`,
+  message: wa(title),
+  ...extra,
 });
 
-export const offers: Offer[] = [
-  offer(
-    "gamer-rgb-branco",
-    "PC Gamer RGB Branco",
-    "Core i5 · 20 GB · SSD 1 TB · NVIDIA",
-    "Flyer do PC gamer branco com vidro RGB, Intel Core i5, 20 GB de RAM, SSD de 1 TB e placa NVIDIA",
-  ),
-  offer(
-    "gamer-i5-16gb",
-    "PC Gamer Core i5",
-    "16 GB · SSD 1 TB · teclado e mouse gamer",
-    "Flyer do PC gamer com Intel Core i5, 16 GB de RAM, SSD de 1 TB e garantia de 1 ano",
-  ),
-  offer(
-    "natal-gamer-v2",
-    "Natal Gamer",
-    "Core i5 · 16 GB · GeForce GTX · jogos inclusos",
-    "Flyer de Natal do PC gamer com Core i5, 16 GB de RAM, SSD de 1 TB e placa GeForce GTX",
-  ),
-  offer(
-    "dell-i5",
-    "Dell Core i5 Completo",
-    "Monitor 19\" · Windows 11 · Office e CorelDRAW",
-    "Flyer do computador Dell Core i5 completo com monitor de 19 polegadas, teclado e mouse",
-  ),
-  offer(
-    "hp-a10",
-    "HP AMD A10 Completo",
-    "8 GB · Radeon · Windows 11 e Office",
-    "Flyer do computador completo HP com AMD A10, 8 GB de RAM, placa Radeon e Windows 11",
-  ),
-  offer(
-    "natal-completo",
-    "Completo para presentear",
-    "Monitor LED · teclado e mouse · pronta entrega",
-    "Computador completo HP ligado com Windows 11, monitor, teclado e mouse sobre a bancada da loja",
-  ),
-  offer(
-    "completo-i5",
-    "Completo Core i5",
-    "Pronto para estudo, trabalho e jogos leves",
-    "Computador completo Core i5 rodando um jogo, com monitor, teclado e mouse",
-  ),
+// Fotos e vídeos reais da bancada, sem flyers.
+export const gallery: GalleryItem[] = [
+  shot("gamer-fortnite", "PC Gamer Core i5", "Gabinete com vidro e RGB, pronto para jogar.", "Gabinete gamer branco com vidro lateral, cooler e ventoinhas com LED RGB", {
+    video: "/media/destaque.mp4",
+    poster: "/media/destaque-poster.webp",
+  }),
+  shot("hp-i5-roblox", "HP Core i5 Completo", "Torre HP com monitor, rodando Roblox.", "Computador HP torre com monitor rodando Roblox na bancada da loja", {
+    video: "/media/ofertas/natal-completo.mp4",
+    poster: "/media/ofertas/natal-completo-poster.webp",
+  }),
+  shot("hp-a8-windows", "HP A8 Pro Completo", "Windows 11 instalado e pronto para usar.", "Computador HP compacto com monitor mostrando a área de trabalho do Windows 11"),
+  shot("dell-i5", "Dell Core i5 Completo", "Testado na bancada antes da entrega.", "Computador Dell com monitor, teclado e mouse em teste na bancada", {
+    video: "/media/videos/dell-i5.mp4",
+    poster: "/media/galeria/dell-i5-1080.webp",
+  }),
+  shot("hp-a8-roblox", "HP A8 Pro Completo", "Roblox e Minecraft rodando no computador completo.", "Computador HP compacto com monitor rodando Roblox na bancada da loja", {
+    video: "/media/ofertas/hp-a10.mp4",
+    poster: "/media/ofertas/hp-a10-poster.webp",
+  }),
 ];
 
 export const maintenanceServices = [
@@ -255,7 +309,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Quais são as formas de pagamento?",
-    a: "Aceitamos cartões de crédito e parcelamos em até 10x sem juros. Para outras formas de pagamento, fale com a gente no WhatsApp.",
+    a: "Aceitamos cartões Visa, Mastercard e Elo. O PC Gamer sai em até 10x sem juros e os computadores completos também podem ser parcelados no cartão. Para outras formas de pagamento, fale com a gente no WhatsApp.",
   },
   {
     q: "Em quanto tempo recebo meu computador?",
@@ -263,11 +317,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "O computador já vem pronto para usar?",
-    a: "Sim. Os computadores vêm com Windows 11, Office e CorelDRAW instalados, além de jogos como Roblox e Minecraft. Os modelos completos acompanham monitor, teclado e mouse.",
+    a: "Sim. Os computadores vêm com Windows 11, Office e CorelDRAW instalados (alguns modelos também com Photoshop), além de jogos como Roblox e Minecraft. Os modelos completos acompanham monitor, teclado e mouse.",
   },
   {
     q: "O PC Gamer roda Fortnite e GTA V?",
-    a: "Sim. Os PCs gamer com Intel Core i5, 16 GB de RAM ou mais, SSD de 1 TB e placa de vídeo NVIDIA rodam Fortnite, GTA V, Roblox, Minecraft e emuladores.",
+    a: "Sim. O PC Gamer com Intel Core i5, 16 GB de RAM, SSD de 1 TB e placa NVIDIA GeForce GTX já vem com Fortnite, GTA V, Roblox, Minecraft e CrossFire.",
   },
   {
     q: "Vocês fazem manutenção e upgrade no meu computador?",

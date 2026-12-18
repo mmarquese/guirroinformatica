@@ -12,16 +12,11 @@ const RAW = resolve(root, "../guirro-midia/raw");
 const OUT = join(root, "public/media");
 const OFFERS = join(OUT, "ofertas");
 
-// Flyers que viram cards de oferta. `clip`: segundo inicial do trecho de vídeo (null = sem vídeo).
-// Ficaram de fora: flyers duplicados (promo-dez05, natal-gamer) e os de Black Friday, já encerrada.
-const offers = [
-  { name: "gamer-rgb-branco", clip: 0 },
-  { name: "gamer-i5-16gb", clip: 0 },
-  { name: "natal-gamer-v2", clip: 0 },
-  { name: "dell-i5", clip: 4 },
-  { name: "hp-a10", clip: 4 },
-  { name: "natal-completo", clip: 6 },
-  { name: "completo-i5", clip: 4 },
+// Trechos de vídeo reais (sem flyers) usados nas ofertas e na galeria.
+// As fotos do material enviado pela Guirro saem de scripts/process-client-media.mjs.
+const clips = [
+  { name: "natal-completo", start: 6 },
+  { name: "hp-a10", start: 4 },
 ];
 
 const kb = (f) => Math.round(statSync(f).size / 1024);
@@ -59,23 +54,12 @@ async function main() {
   if (!existsSync(RAW)) throw new Error(`Pasta de mídias não encontrada: ${RAW}`);
   mkdirSync(OFFERS, { recursive: true });
 
-  console.log("Ofertas");
-  for (const { name, clip: start } of offers) {
-    const jpg = join(RAW, `${name}.jpg`);
-    await webp(jpg, join(OFFERS, `${name}-640.webp`), 640);
-    await webp(jpg, join(OFFERS, `${name}-1080.webp`), 1080);
-    if (start !== null) {
-      const mp4 = join(OFFERS, `${name}.mp4`);
-      clip(join(RAW, `${name}.mp4`), mp4, { start, duration: 12, width: 720 });
-      await poster(mp4, join(OFFERS, `${name}-poster.webp`), 720);
-    }
+  console.log("Trechos de vídeo");
+  for (const { name, start } of clips) {
+    const mp4 = join(OFFERS, `${name}.mp4`);
+    clip(join(RAW, `${name}.mp4`), mp4, { start, duration: 12, width: 720 });
+    await poster(mp4, join(OFFERS, `${name}-poster.webp`), 720);
   }
-
-  console.log("Hero: PC gamer recortado do flyer");
-  await webp(join(RAW, "gamer-rgb-branco.jpg"), join(OUT, "hero-pc.webp"), 900, {
-    extract: { left: 530, top: 440, width: 780, height: 1060 },
-    quality: 82,
-  });
 
   console.log("Entrega no mesmo dia");
   await webp(join(RAW, "entrega-mesmo-dia.jpg"), join(OUT, "entrega-mesmo-dia.webp"), 1000);

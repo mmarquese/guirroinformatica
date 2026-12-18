@@ -10,7 +10,8 @@ describe("conteúdo do site", () => {
   it("todas as mídias referenciadas existem em public/", () => {
     const refs = [
       ...content.products.map((p) => p.image),
-      ...content.offers.flatMap((o) => [o.image, o.imageSm, o.video, o.poster]),
+      ...content.offers.flatMap((o) => [o.photo, o.photoSm, o.video, o.poster]),
+      ...content.gallery.flatMap((g) => [g.image, g.imageSm, g.video, g.poster]),
       content.media.hero,
       content.media.delivery,
       content.media.feature,
@@ -22,7 +23,7 @@ describe("conteúdo do site", () => {
   });
 
   it("toda imagem tem texto alternativo", () => {
-    for (const o of content.offers) expect(o.alt.trim().length).toBeGreaterThan(10);
+    for (const o of [...content.offers, ...content.gallery]) expect(o.alt.trim().length).toBeGreaterThan(10);
     for (const p of content.products) {
       if (p.image) expect(p.alt?.trim().length ?? 0).toBeGreaterThan(10);
     }
@@ -33,9 +34,16 @@ describe("conteúdo do site", () => {
   });
 
   it("ids são únicos em cada lista", () => {
-    for (const list of [content.products, content.offers, content.steps, content.stats]) {
+    for (const list of [content.products, content.offers, content.gallery, content.steps, content.stats]) {
       const ids = list.map((i) => i.id);
       expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it("toda oferta tem especificações e o que acompanha", () => {
+    for (const o of content.offers) {
+      expect(o.specs.length).toBeGreaterThanOrEqual(3);
+      expect(o.includes.length).toBeGreaterThanOrEqual(1);
     }
   });
 

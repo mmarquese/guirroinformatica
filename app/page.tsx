@@ -2,6 +2,7 @@ import { BrandMarquee } from "@/components/sections/BrandMarquee";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FeatureVideo } from "@/components/sections/FeatureVideo";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { Gallery } from "@/components/sections/Gallery";
 import { FloatingWhatsApp } from "@/components/sections/FloatingWhatsApp";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
@@ -27,6 +28,7 @@ export default function Home() {
         <BrandMarquee />
         <Products />
         <Offers />
+        <Gallery />
         <FeatureVideo />
         <Maintenance />
         <Stats />
