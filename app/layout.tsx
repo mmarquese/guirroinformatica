@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Exo_2, Inter } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { site } from "@/lib/content";
+import { site, store } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -55,6 +55,14 @@ const jsonLd = {
   description,
   url: site.url,
   telephone: "+55 11 99970-7684",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: store.street,
+    addressLocality: store.city,
+    addressRegion: store.state,
+    postalCode: store.postalCode,
+    addressCountry: "BR",
+  },
   areaServed: [
     { "@type": "City", name: "São Paulo" },
     { "@type": "Country", name: "Brasil" },

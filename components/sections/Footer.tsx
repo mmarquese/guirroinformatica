@@ -1,5 +1,5 @@
 import { Logo } from "@/components/brand/Logo";
-import { nav, site } from "@/lib/content";
+import { nav, site, store } from "@/lib/content";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -38,6 +38,18 @@ export function Footer() {
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-white uppercase">Contato</p>
           <ul className="mt-4 space-y-2.5">
+            <li>
+              <a
+                href={store.directions}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted transition-colors hover:text-white"
+              >
+                {store.street}, {store.district}
+                <br />
+                {store.city} - {store.state}
+              </a>
+            </li>
             <li>
               <a
                 href={whatsappLink()}

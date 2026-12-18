@@ -82,9 +82,10 @@ export const media = {
 
 export const nav = [
   { href: "#produtos", label: "Produtos" },
+  { href: "#corporativas", label: "Corporativas" },
   { href: "#ofertas", label: "Ofertas" },
   { href: "#manutencao", label: "Manutenção" },
-  { href: "#duvidas", label: "Dúvidas" },
+  { href: "#loja", label: "Loja" },
 ];
 
 export const hero = {
@@ -152,6 +153,51 @@ export const segments = {
       message: "Olá! Vim pelo site e quero uma máquina para sublimação.",
     },
   ] satisfies Segment[],
+};
+
+// Fonte: áudio do cliente (18/12/2026): Dell e HP compactas, as que mais saem, para home office.
+export const corporate = {
+  eyebrow: "Corporativas · Home office",
+  title: "Dell e HP compactas, prontas para trabalhar.",
+  description:
+    "As máquinas que mais saem aqui na loja: simples, econômicas e confiáveis. Ideais para quem trabalha de casa com atendimento e aplicativos como iFood e 99.",
+  points: [
+    "Compactas: ocupam pouco espaço na mesa",
+    "Windows 11 e Office instalados",
+    "Dell e HP, marcas corporativas de primeira linha",
+    "Garantia de 1 ano",
+    "Para empresas: várias unidades com a mesma configuração",
+  ],
+  photos: [
+    {
+      src: "/media/fotos/dell-i5-1080.webp",
+      label: "Dell compacta",
+      alt: "Computador Dell compacto ao lado de um monitor com a tela inicial do Windows 11, teclado e mouse na bancada da loja",
+    },
+    {
+      src: "/media/fotos/hp-a8-windows-800.webp",
+      label: "HP compacta",
+      alt: "Computador HP compacto com monitor mostrando o Windows 11, teclado e mouse na bancada da loja",
+    },
+  ],
+  message: "Olá! Vim pelo site e quero uma máquina corporativa (Dell ou HP compacta) para home office.",
+  companyMessage: "Olá! Vim pelo site e quero um orçamento de máquinas corporativas para a minha empresa.",
+};
+
+// Endereço publicado a pedido da Guirro (áudio de 18/12/2026).
+const storeQuery = "Rua Nhamundá, 311, Vila Matilde, São Paulo - SP, 03521-020";
+export const store = {
+  eyebrow: "Nossa loja",
+  title: "Venha conhecer a Guirro.",
+  description: "Veja as máquinas funcionando na bancada, tire suas dúvidas e saia com o computador pronto.",
+  street: "Rua Nhamundá, 311",
+  district: "Vila Matilde",
+  city: "São Paulo",
+  state: "SP",
+  postalCode: "03521-020",
+  mapEmbed: `https://www.google.com/maps?q=${encodeURIComponent(storeQuery)}&output=embed`,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(storeQuery)}`,
+  message: "Olá! Vim pelo site e quero passar na loja. Qual o melhor horário?",
 };
 
 export const products: Product[] = [
