@@ -62,7 +62,7 @@ async function main() {
   }
 
   console.log("Entrega no mesmo dia");
-  await webp(join(RAW, "entrega-mesmo-dia.jpg"), join(OUT, "entrega-mesmo-dia.webp"), 1000);
+  await webp(join(RAW, "entrega-mesmo-dia.jpg"), join(OUT, "entrega-mesmo-dia.webp"), 1104, { quality: 82 });
 
   console.log("Vídeo em destaque (horizontal, PC gamer rodando)");
   const destaque = join(OUT, "destaque.mp4");

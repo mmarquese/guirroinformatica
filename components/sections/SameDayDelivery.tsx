@@ -82,14 +82,14 @@ export function SameDayDelivery() {
           </WhatsAppButton>
         </div>
 
-        <motion.div className="relative mx-auto w-full max-w-[420px]" style={{ y: imageY }}>
+        <motion.div className="relative mx-auto w-full max-w-[520px]" style={{ y: imageY }}>
           <div aria-hidden="true" className="absolute inset-[10%] -z-10 rounded-full bg-highlight/20 blur-[90px]" />
-          <div className="relative aspect-[1000/1778] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgb(30_123_255/0.8)]">
+          <div className="relative aspect-[1104/1424] overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_100px_-40px_rgb(30_123_255/0.8)]">
             <Image
               src={media.delivery}
               alt={delivery.alt}
               fill
-              sizes="(min-width: 1024px) 420px, 90vw"
+              sizes="(min-width: 1024px) 520px, 92vw"
               className="object-cover"
             />
           </div>
