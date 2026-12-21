@@ -19,8 +19,8 @@ export function Footer() {
         <div>
           <Logo className="h-10" />
           <p className="mt-5 max-w-sm text-muted">
-            Venda de computadores, notebooks e PCs gamer. Manutenção e upgrades. Garantia de 1 ano e envio para todo o
-            Brasil.
+            Loja de informática na Vila Matilde, Zona Leste de São Paulo. Computadores Dell, HP e Lenovo, notebooks e PCs
+            gamer, máquinas para empresas e delivery, manutenção e upgrades. Garantia de 1 ano e envio para todo o Brasil.
           </p>
         </div>
         <nav aria-label="Rodapé">

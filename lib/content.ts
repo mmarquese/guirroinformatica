@@ -190,7 +190,8 @@ const storeQuery = "Rua Nhamundá, 311, Vila Matilde, São Paulo - SP, 03521-020
 export const store = {
   eyebrow: "Nossa loja",
   title: "Venha conhecer a Guirro.",
-  description: "Veja as máquinas funcionando na bancada, tire suas dúvidas e saia com o computador pronto.",
+  description:
+    "Na Vila Matilde, Zona Leste de São Paulo. Veja as máquinas funcionando na bancada, tire suas dúvidas e saia com o computador pronto.",
   street: "Rua Nhamundá, 311",
   district: "Vila Matilde",
   city: "São Paulo",

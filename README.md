@@ -19,6 +19,11 @@ npm run build    # gera o site estático em out/
 4. Quando houver domínio final, cadastre em **Settings → Environment Variables**:
    `NEXT_PUBLIC_SITE_URL=https://dominio-final.com.br` e faça um novo deploy. Isso libera a indexação e corrige os links de compartilhamento.
 
+## SEO
+
+Veja [docs/seo.md](docs/seo.md): o que já está pronto (robots.txt, sitemap, dados estruturados) e o passo a passo de domínio, Google Search Console e Perfil da Empresa no Google.
+Variável opcional: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (código da tag HTML do Search Console).
+
 ## Mídias
 
 As fotos e vídeos tratados já estão em `public/media`. Os originais ficam fora do repositório
