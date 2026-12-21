@@ -290,6 +290,34 @@ export const deliveryApps = {
   },
 };
 
+// Janela de chat do WhatsApp (canto inferior direito).
+export const chat = {
+  name: "Guirro Informática",
+  status: "Atendimento pelo WhatsApp",
+  greeting: {
+    default:
+      "Olá! 👋 Somos a Guirro Informática. Conte o que você procura (PC gamer, computador completo, notebook ou manutenção) e a gente te ajuda a escolher. Como podemos ajudar?",
+    delivery:
+      "Olá! 👋 Somos a Guirro Informática. Quer uma máquina para rodar iFood, 99Food, Keeta e o seu PDV? Conte como é o seu delivery que a gente indica a ideal.",
+  },
+  quickReplies: {
+    default: [
+      { label: "PC Gamer", message: "Olá! Vim pelo site e quero um PC Gamer." },
+      { label: "Computador completo", message: "Olá! Vim pelo site e quero um computador completo." },
+      { label: "Máquina para delivery", message: "Olá! Vim pelo site e quero uma máquina para o meu delivery." },
+      { label: "Para empresa", message: "Olá! Vim pelo site e quero um orçamento de máquinas para a minha empresa." },
+      { label: "Manutenção", message: "Olá! Vim pelo site e quero um orçamento de manutenção." },
+    ],
+    delivery: [
+      { label: "iFood, 99Food e Keeta", message: "Olá! Vim pelo site e quero uma máquina para rodar iFood, 99Food e Keeta." },
+      { label: "Funciona com meu PDV?", message: "Olá! Vim pelo site e quero saber se a máquina funciona com o meu PDV." },
+      { label: "Dell ou HP compacta", message: "Olá! Vim pelo site e quero uma Dell ou HP compacta para o balcão." },
+    ],
+  },
+  start: "Iniciar conversa",
+  placeholder: "Escreva sua mensagem",
+};
+
 export const products: Product[] = [
   {
     id: "pc-gamer",

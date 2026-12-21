@@ -39,7 +39,7 @@ export default function DeliveryPage() {
         <DeliveryCta />
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <FloatingWhatsApp variant="delivery" />
     </>
   );
 }
