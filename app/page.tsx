@@ -12,6 +12,7 @@ import { Offers } from "@/components/sections/Offers";
 import { Products } from "@/components/sections/Products";
 import { Segments } from "@/components/sections/Segments";
 import { Corporate } from "@/components/sections/Corporate";
+import { DeliveryBanner } from "@/components/sections/DeliveryBanner";
 import { Store } from "@/components/sections/Store";
 import { SameDayDelivery } from "@/components/sections/SameDayDelivery";
 import { Stats } from "@/components/sections/Stats";
@@ -32,6 +33,7 @@ export default function Home() {
         <Products />
         <Segments />
         <Corporate />
+        <DeliveryBanner />
         <Offers />
         <Gallery />
         <FeatureVideo />

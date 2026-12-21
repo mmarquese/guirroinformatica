@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X } from "lucide-react";
@@ -44,9 +45,9 @@ export function Header() {
             : "border border-transparent",
         )}
       >
-        <a href="#inicio" aria-label="Guirro Informática, voltar ao início" className="shrink-0">
+        <Link href="/" aria-label="Guirro Informática, voltar ao início" className="shrink-0">
           <Logo animated className="h-8 md:h-9" />
-        </a>
+        </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-1">

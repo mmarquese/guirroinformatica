@@ -81,11 +81,12 @@ export const media = {
 };
 
 export const nav = [
-  { href: "#produtos", label: "Produtos" },
-  { href: "#corporativas", label: "Corporativas" },
-  { href: "#ofertas", label: "Ofertas" },
-  { href: "#manutencao", label: "Manutenção" },
-  { href: "#loja", label: "Loja" },
+  { href: "/#produtos", label: "Produtos" },
+  { href: "/#corporativas", label: "Corporativas" },
+  { href: "/delivery", label: "Delivery" },
+  { href: "/#ofertas", label: "Ofertas" },
+  { href: "/#manutencao", label: "Manutenção" },
+  { href: "/#loja", label: "Loja" },
 ];
 
 export const hero = {
@@ -160,7 +161,7 @@ export const corporate = {
   eyebrow: "Corporativas · Home office",
   title: "Dell e HP compactas, prontas para trabalhar.",
   description:
-    "As máquinas que mais saem aqui na loja: simples, econômicas e confiáveis. Ideais para quem trabalha de casa com atendimento e aplicativos como iFood e 99.",
+    "As máquinas que mais saem aqui na loja: simples, econômicas e confiáveis. Ideais para home office, escritório e o balcão do seu delivery.",
   points: [
     "Compactas: ocupam pouco espaço na mesa",
     "Windows 11 e Office instalados",
@@ -198,6 +199,95 @@ export const store = {
   mapEmbed: `https://www.google.com/maps?q=${encodeURIComponent(storeQuery)}&output=embed`,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(storeQuery)}`,
   message: "Olá! Vim pelo site e quero passar na loja. Qual o melhor horário?",
+};
+
+// Fonte: pedido do cliente (21/12/2026): máquinas para quem tem delivery e usa iFood, 99Food, Keeta e PDV.
+export const deliveryApps = {
+  path: "/delivery",
+  apps: ["iFood", "99Food", "Keeta", "PDV"],
+  hero: {
+    eyebrow: "Para o seu delivery",
+    titleTop: "O computador do balcão",
+    titleBottom: "que roda seu delivery.",
+    description:
+      "Dell e HP compactas para restaurante, lanchonete, pizzaria e mercado: receba os pedidos do iFood, 99Food e Keeta e use seu PDV na mesma máquina.",
+    image: "/media/fotos/hp-a8-windows-800.webp",
+    alt: "Computador HP compacto com monitor mostrando o Windows 11, teclado e mouse, ao lado de uma maquininha de cartão no balcão",
+    message: "Olá! Vim pelo site e quero uma máquina para o meu delivery (iFood, 99Food, Keeta e PDV).",
+  },
+  banner: {
+    eyebrow: "Tem delivery?",
+    title: "Rode iFood, 99Food e Keeta na mesma máquina.",
+    description: "Computadores compactos para o balcão, prontos para os aplicativos de pedido e o seu PDV.",
+    cta: "Ver máquinas para delivery",
+  },
+  features: [
+    {
+      id: "apps",
+      icon: "bag",
+      title: "Pedidos dos aplicativos",
+      description: "Gestor de pedidos do iFood, 99Food e Keeta abertos ao mesmo tempo, sem travar no horário de pico.",
+    },
+    {
+      id: "pdv",
+      icon: "receipt",
+      title: "Seu sistema PDV",
+      description: "Frente de caixa e pedidos de balcão no Windows 11, junto com os aplicativos.",
+    },
+    {
+      id: "printer",
+      icon: "printer",
+      title: "Impressora de comandas",
+      description: "Portas USB para impressora térmica, leitor de código de barras e o que mais o balcão pedir.",
+    },
+    {
+      id: "compact",
+      icon: "box",
+      title: "Compacta para o balcão",
+      description: "Dell e HP de linha corporativa: pequenas, silenciosas e feitas para ficar ligadas o dia todo.",
+    },
+    {
+      id: "warranty",
+      icon: "shield",
+      title: "Garantia de 1 ano",
+      description: "E manutenção aqui na loja se precisar. Seu delivery não pode parar.",
+    },
+    {
+      id: "today",
+      icon: "bike",
+      title: "Entrega no mesmo dia",
+      description: "Na Grande São Paulo, via motoboy. Comprou hoje, vende hoje.",
+    },
+  ],
+  steps: [
+    { id: "1", title: "Chame no WhatsApp", description: "Conte quais aplicativos e qual PDV você usa no seu delivery." },
+    { id: "2", title: "Escolha a máquina", description: "A gente indica a Dell ou HP compacta certa para o seu movimento." },
+    { id: "3", title: "Comece a vender", description: "Receba no mesmo dia na Grande SP, ligue no balcão e abra os pedidos." },
+  ],
+  faqs: [
+    {
+      q: "A máquina roda o gestor de pedidos do iFood?",
+      a: "Sim. As máquinas vêm com Windows 11, que roda o gestor de pedidos do iFood e os portais do 99Food e do Keeta.",
+    },
+    {
+      q: "Dá para usar iFood, 99Food e Keeta ao mesmo tempo?",
+      a: "Sim. Cada aplicativo fica aberto em sua janela ou aba, e você acompanha todos os pedidos no mesmo computador.",
+    },
+    {
+      q: "Funciona com o meu sistema PDV?",
+      a: "A maioria dos sistemas PDV roda em Windows. Diga no WhatsApp qual você usa que a gente confirma antes da compra.",
+    },
+    {
+      q: "Consigo ligar a impressora de comandas?",
+      a: "Sim. As máquinas têm portas USB para impressora térmica de pedidos e leitor de código de barras.",
+    },
+  ],
+  disclaimer:
+    "iFood, 99Food e Keeta são marcas de seus respectivos donos. A Guirro Informática vende os computadores e não tem vínculo com essas plataformas.",
+  cta: {
+    title: "Seu delivery merece uma máquina que não trava.",
+    description: "Fale com a Guirro, conte como é o seu balcão e receba a máquina pronta hoje mesmo na Grande São Paulo.",
+  },
 };
 
 export const products: Product[] = [
