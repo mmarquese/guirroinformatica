@@ -1,10 +1,10 @@
 # SEO do site Guirro Informática
 
-Atualizado em 21/12/2026. Este guia explica o que já está pronto no site e o que precisa ser feito fora dele para a Guirro aparecer no Google, no Google Maps e nas respostas com IA do Google (AI Overviews e AI Mode).
+Atualizado em 23/12/2026. Este guia explica o que já está pronto no site e o que precisa ser feito fora dele para a Guirro aparecer no Google, no Google Maps e nas respostas com IA do Google (AI Overviews e AI Mode).
 
 ## Resumo
 
-- O site já está preparado tecnicamente. Ele só começa a aparecer no Google quando o domínio final for configurado (passo 1).
+- O site já está preparado tecnicamente. O domínio oficial, https://www.guirroinformatica.com.br, está no ar e liberado para o Google. O próximo passo é o Search Console (passo 2).
 - O fator que mais pesa na busca local ("loja de informática perto de mim", "loja de informática Zona Leste") é o **Perfil da Empresa no Google** (Google Meu Negócio), e não o site. O site reforça o perfil.
 - Segundo o Google, a IA da Pesquisa usa os mesmos sistemas de ranking da busca comum. Não existe um arquivo especial para IA: basta a página estar indexada e com conteúdo útil e único. Por isso o site **não** usa `llms.txt`, que o Google declarou não utilizar.
 
@@ -12,7 +12,7 @@ Atualizado em 21/12/2026. Este guia explica o que já está pronto no site e o q
 
 | Item | Onde |
 | --- | --- |
-| `robots.txt` automático: bloqueia os robôs na versão de revisão e libera tudo, com o sitemap, quando há domínio final | `app/robots.ts` |
+| `robots.txt` automático: libera o site publicado, com o sitemap, e bloqueia as versões de teste | `app/robots.ts` |
 | `sitemap.xml` com a home, a página de delivery e as fotos principais | `app/sitemap.ts` |
 | Título e descrição próprios por página, com palavras de busca locais (Zona Leste, Vila Matilde, delivery, iFood, 99Food, Keeta) | `lib/seo.ts` |
 | URL canônica em cada página, para evitar conteúdo duplicado | `app/layout.tsx`, `app/delivery/page.tsx` |
@@ -27,20 +27,16 @@ Atualizado em 21/12/2026. Este guia explica o que já está pronto no site e o q
 
 ## Passo a passo para colocar no ar com SEO
 
-### 1. Domínio final (obrigatório)
+### 1. Domínio final (feito)
 
-1. Registre o domínio (exemplo: `guirroinformatica.com.br`, no Registro.br).
-2. Na Vercel: **Settings → Domains**, adicione o domínio e siga as instruções de DNS.
-3. Na Vercel: **Settings → Environment Variables**, cadastre `NEXT_PUBLIC_SITE_URL=https://www.seudominio.com.br` e faça um novo deploy.
-4. Confira `https://www.seudominio.com.br/robots.txt`: ele deve mostrar `Allow: /` e a linha `Sitemap:`.
-
-Enquanto essa variável não existir, o site fica fora do Google de propósito (versão de revisão).
+O site responde em `https://www.guirroinformatica.com.br`. O endereço sem `www` e o `http` redirecionam para ele.
+Para conferir a liberação, abra `https://www.guirroinformatica.com.br/robots.txt`: ele deve mostrar `Allow: /` e a linha `Sitemap:`.
 
 ### 2. Google Search Console
 
 1. Acesse search.google.com/search-console e adicione a propriedade do domínio.
 2. Verifique a posse por DNS ou, se preferir a tag HTML, copie só o código e cadastre na Vercel como `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
-3. Envie o sitemap: `https://www.seudominio.com.br/sitemap.xml`.
+3. Envie o sitemap: `https://www.guirroinformatica.com.br/sitemap.xml`.
 4. Use **Inspeção de URL → Solicitar indexação** na home e em `/delivery`.
 5. Acompanhe os relatórios de Desempenho, Indexação e Dados estruturados. Também dá para testar os dados estruturados no Teste de pesquisa aprimorada do Google.
 
@@ -75,7 +71,7 @@ O Google valoriza conteúdo próprio, baseado em experiência real. Boas ideias:
 
 ## Informações que faltam para completar o SEO
 
-- [ ] Domínio final.
+- [x] Domínio final.
 - [ ] Horário de funcionamento (entra no site e nos dados estruturados como `openingHoursSpecification`).
 - [ ] Coordenadas da loja (latitude e longitude, que aparecem no próprio Perfil da Empresa no Google) para o campo `geo` dos dados estruturados.
 - [ ] Logo oficial em alta resolução (PNG ou SVG).

@@ -15,9 +15,9 @@ npm run build    # gera o site estático em out/
 
 1. Suba este repositório no GitHub.
 2. Na Vercel: **Add New → Project**, importe o repositório. O framework (Next.js) é detectado sozinho; não precisa mudar nada.
-3. Enquanto o cliente revisa, o site fica fora do Google (`noindex`).
-4. Quando houver domínio final, cadastre em **Settings → Environment Variables**:
-   `NEXT_PUBLIC_SITE_URL=https://dominio-final.com.br` e faça um novo deploy. Isso libera a indexação e corrige os links de compartilhamento.
+3. O domínio oficial é `https://www.guirroinformatica.com.br` (definido em `lib/content.ts`). Cada envio para a `main` atualiza o site.
+4. Só o site publicado (produção) aparece no Google. As versões de teste da Vercel e o build local saem com `noindex`.
+5. Para trocar de domínio sem mexer no código, cadastre `NEXT_PUBLIC_SITE_URL` nas variáveis da Vercel.
 
 ## SEO
 

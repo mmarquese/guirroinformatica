@@ -58,15 +58,16 @@ export type Stat = {
 
 export type Faq = { q: string; a: string };
 
+/** Domínio oficial, no ar desde 23/12/2026. */
+const OFFICIAL_URL = "https://www.guirroinformatica.com.br";
+/** Só o site publicado na Vercel (branch main) aparece no Google; versões de teste ficam de fora. */
+const isProduction = process.env.VERCEL_ENV === "production";
+
 export const site = {
   name: "Guirro Informática",
-  // Defina NEXT_PUBLIC_SITE_URL com o domínio final antes de publicar.
-  // Domínio final em NEXT_PUBLIC_SITE_URL. Sem ele, usa o endereço da Vercel (versão de revisão).
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  /** Só libera o Google depois que o domínio final for definido. */
-  indexable: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
+  // NEXT_PUBLIC_SITE_URL é opcional: só serve para trocar o domínio sem mexer no código.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? OFFICIAL_URL,
+  indexable: isProduction,
   instagram: "https://www.instagram.com/guirroinformatica/",
   instagramHandle: "@guirroinformatica",
   region: "Grande São Paulo",

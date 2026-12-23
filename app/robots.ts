@@ -4,8 +4,7 @@ import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-// Versão de revisão (sem domínio final): bloqueia os robôs.
-// Com NEXT_PUBLIC_SITE_URL definido: libera tudo e aponta o sitemap.
+// Site publicado: libera tudo e aponta o sitemap. Versões de teste e build local: bloqueia os robôs.
 export default function robots(): MetadataRoute.Robots {
   if (!site.indexable) {
     return { rules: { userAgent: "*", disallow: "/" } };

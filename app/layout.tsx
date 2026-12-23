@@ -17,7 +17,7 @@ const { title, description, keywords } = seo.home;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  // Versão de revisão do cliente: fora do Google até o domínio final.
+  // Só o site publicado aparece no Google; versões de teste ficam de fora.
   robots: site.indexable
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
     : { index: false, follow: false },
